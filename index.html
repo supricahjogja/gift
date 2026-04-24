@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Surprise for You 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; padding: 0; background-color: #fff0f5; font-family: 'Poppins', sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; overflow-x: hidden; padding-bottom: 50px; }
+        
+        .header-section { text-align: center; padding: 30px; background: rgba(255, 255, 255, 0.9); width: 85%; max-width: 500px; margin-top: 40px; border-radius: 30px; border: 2px solid #ffb6c1; z-index: 10; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        h1 { color: #ff69b4; font-size: 1.8rem; margin: 0; }
+
+        .gift-section { margin-top: 60px; text-align: center; width: 100%; }
+        .gift-container { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 40px; 
+            padding: 20px; 
+        }
+
+        .face-btn { 
+            width: 130px; height: 130px; 
+            border-radius: 50%; object-fit: cover; 
+            border: 5px solid white; box-shadow: 0 8px 25px rgba(0,0,0,0.15); 
+            cursor: pointer; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+        .face-btn:hover { transform: scale(1.15) rotate(5deg); border-color: #ff69b4; }
+
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 100; }
+        .modal-content { background: white; padding: 25px; border-radius: 25px; width: 85%; max-width: 400px; text-align: center; position: relative; }
+        
+        .content-box { 
+            background: #fffafa; padding: 25px; border: 2px dashed #ffb6c1; border-radius: 15px; 
+            text-align: left; line-height: 1.7; color: #444; 
+        }
+        .content-box h3 { font-family: 'Dancing Script', cursive; color: #ff1493; font-size: 2rem; margin: 0 0 15px 0; text-align: center; }
+        
+        video { width: 100%; border-radius: 15px; margin-bottom: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .close-btn { background: #ff69b4; color: white; border: none; padding: 12px 30px; border-radius: 50px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+
+        .particle { position: absolute; pointer-events: none; z-index: 5; animation: moveUp 4s forwards; }
+        .particle-img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid white; }
+        @keyframes moveUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-110vh) scale(1.3); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <audio id="laguUltah" loop><source src="ultah.mp3" type="audio/mpeg"></audio>
+
+    <div class="header-section">
+        <h1>Happy Birthday, Sayang! 🎂</h1>
+        <button style="margin-top:15px; background:#ff69b4; color:white; border:none; padding:12px 25px; border-radius:50px; cursor:pointer; font-weight:600; box-shadow: 0 4px 10px rgba(255,105,180,0.3);" onclick="playMusic()">Klik untuk Kejutan! ✨</button>
+    </div>
+
+    <div class="gift-section">
+        <div class="gift-container">
+            <img src="wajah1.jpg" class="face-btn" onclick="openModal('video')">
+            
+            <img src="wajah2.jpg" class="face-btn" onclick="openModal('pesan')">
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay">
+        <div class="modal-content">
+            <div id="modal-body"></div>
+            <button class="close-btn" onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        const FOTO_TERBANG = "wajah-terbang.jpg"; 
+
+        function playMusic() {
+            document.getElementById('laguUltah').play().catch(e => console.log("Audio play blocked"));
+            createParticles();
+        }
+
+        function openModal(tipe) {
+            const body = document.getElementById('modal-body');
+            body.innerHTML = '';
+
+            if (tipe === 'video') {
+                body.innerHTML = `
+                    <video controls autoplay><source src="video-ucapan.mp4" type="video/mp4"></video>
+                    <p style="font-weight:600; color:#ff1493; margin-top:10px;">watch carefully! ❤️</p>`;
+            } else if (tipe === 'pesan') {
+                body.innerHTML = `
+                    <div class="content-box">
+                        <h3>Dear You...</h3>
+                        <p>Happy birthday! I was going to get you a really amazing, grand, and expensive gift, but then I remembered you already have me... so, you're welcome! Love you, birthday DADDYY!!.</p>
+                        <p>On your special day, I wish that all your hard work finally pays off. May this year be the one where all your biggest dreams start coming true. I’m so proud of everything you’ve achieved!.</p>
+                        <p style="text-align:right; font-family:'Dancing Script'; font-size:1.5rem;">I Love You! ❤️</p>
+                    </div>`;
+            }
+
+            document.getElementById('overlay').style.display = 'flex';
+            createParticles();
+        }
+
+        function closeModal() {
+            document.getElementById('overlay').style.display = 'none';
+            const v = document.querySelector('video'); if(v) v.pause();
+        }
+
+        function createParticles() {
+            for (let i = 0; i < 15; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                p.innerHTML = Math.random() > 0.4 ? `<img src="${FOTO_TERBANG}" class="particle-img">` : '❤️';
+                if(p.innerText === '❤️') { p.style.color = '#ff1493'; p.style.fontSize = '35px'; }
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = '100vh';
+                p.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 4000);
+            }
+        }
+    </script>
+</body>
+</html>
+
